@@ -113,7 +113,7 @@ Similar to Exploit. You get the idea.
 
 ## Updating Firmware
 
-Patching the app keeps your badge progress intact, as long as you stay on the same firmware version (v1 or v2). Everything runs in the browser.
+Patching the app keeps your badge progress intact, including when you move from v1 to v2 firmware. Everything runs in the browser.
 
 > **Note:** the flasher uses Web Serial, which means you'll need Chrome or Edge. Firefox and Safari won't work.
 
@@ -123,10 +123,10 @@ The v2 firmware runs on both v1 and v2 badges. On a v1 badge, its one button wor
 
 | File | Flash Address | Progress |
 | --- | --- | --- |
-| [`app_cult_v2.bin`](firmware/app_cult_v2.bin) | `0x10000` | Kept, if the badge was already running v2 firmware |
+| [`app_cult_v2.bin`](firmware/app_cult_v2.bin) | `0x10000` | Kept, if the badge was running v2 firmware or the v1 firmware on this page |
 | [`cult_full_v2.bin`](firmware/cult_full_v2.bin) | `0x0` | Erased |
 
-Moving a v1 badge from v1 to v2 firmware resets its name and progress with either file.
+To move a v1 badge to v2 firmware and keep your name and progress, flash `app_cult_v2.bin`. Going back from v2 to v1 firmware can reset them.
 
 The files ending in `_v3.bin` are the original v1 firmware, for v1 badges only.
 
@@ -147,7 +147,7 @@ The badge is now in bootloader mode and ready to flash.
 5. Set **Flash Address** to `0x10000`.
 6. Click **Program**, leaving everything else at its default.
 
-Your unlocks, name, and progress all survive this, unless you're moving from v1 to v2 firmware.
+Your unlocks, name, and progress all survive this.
 
 ### Full firmware flash
 
