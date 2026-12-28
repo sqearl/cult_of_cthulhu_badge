@@ -117,11 +117,24 @@ Patching the app keeps your badge progress intact. Everything runs in the browse
 
 > **Note:** the flasher uses Web Serial, which means you'll need Chrome or Edge. Firefox and Safari won't work.
 
+### v2 badge files
+
+The v2 badge has two user buttons; v1 has one. For a v2 badge, use these files with the steps below:
+
+| File | Flash Address | Progress |
+| --- | --- | --- |
+| [`app_cult_v2.bin`](firmware/app_cult_v2.bin) | `0x10000` | Kept, if the badge was already running v2 firmware |
+| [`cult_full_v2.bin`](firmware/cult_full_v2.bin) | `0x0` | Erased |
+
+The files ending in `_v3.bin` are for v1 badges.
+
+> **Warning:** don't put the v2 files on a v1 badge. They need the second button.
+
 ### Enter bootloader mode
 
 1. Switch the badge to the **off** position, then connect USB-C.
-2. On the back of the badge, hold down **BOOT_BTN1**.
-3. Switch the badge **on**, then release **BOOT_BTN1**.
+2. On the back of the badge, hold down the **BOOT** button (**BOOT_BTN1** on v1).
+3. Switch the badge **on**, then release the button.
 
 The badge is now in bootloader mode and ready to flash.
 
@@ -140,7 +153,7 @@ Your unlocks, name, and progress all survive this.
 
 > **Warning:** this erases your badge progress.
 
-If you need to start from a clean slate, set **Flash Address** to `0x0` and flash `full_cult_v3.bin`. Once that completes, you can flash app files over the top of it at `0x10000` as above.
+If you need to start from a clean slate, set **Flash Address** to `0x0` and flash `cult_full_v3.bin` (v1) or `cult_full_v2.bin` (v2). Once that completes, you can flash app files over the top of it at `0x10000` as above.
 
 ---
 
