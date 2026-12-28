@@ -113,22 +113,22 @@ Similar to Exploit. You get the idea.
 
 ## Updating Firmware
 
-Patching the app keeps your badge progress intact. Everything runs in the browser.
+Patching the app keeps your badge progress intact, as long as you stay on the same firmware version (v1 or v2). Everything runs in the browser.
 
 > **Note:** the flasher uses Web Serial, which means you'll need Chrome or Edge. Firefox and Safari won't work.
 
-### v2 badge files
+### v2 firmware files
 
-The v2 badge has two user buttons; v1 has one. For a v2 badge, use these files with the steps below:
+The v2 firmware runs on both v1 and v2 badges. On a v1 badge, its one button works as it always has: short press to scroll, long press to select. Use these files with the steps below:
 
 | File | Flash Address | Progress |
 | --- | --- | --- |
 | [`app_cult_v2.bin`](firmware/app_cult_v2.bin) | `0x10000` | Kept, if the badge was already running v2 firmware |
 | [`cult_full_v2.bin`](firmware/cult_full_v2.bin) | `0x0` | Erased |
 
-The files ending in `_v3.bin` are for v1 badges.
+Moving a v1 badge from v1 to v2 firmware resets its name and progress with either file.
 
-> **Warning:** don't put the v2 files on a v1 badge. They need the second button.
+The files ending in `_v3.bin` are the original v1 firmware, for v1 badges only.
 
 ### Enter bootloader mode
 
@@ -147,13 +147,13 @@ The badge is now in bootloader mode and ready to flash.
 5. Set **Flash Address** to `0x10000`.
 6. Click **Program**, leaving everything else at its default.
 
-Your unlocks, name, and progress all survive this.
+Your unlocks, name, and progress all survive this, unless you're moving from v1 to v2 firmware.
 
 ### Full firmware flash
 
 > **Warning:** this erases your badge progress.
 
-If you need to start from a clean slate, set **Flash Address** to `0x0` and flash `cult_full_v3.bin` (v1) or `cult_full_v2.bin` (v2). Once that completes, you can flash app files over the top of it at `0x10000` as above.
+If you need to start from a clean slate, set **Flash Address** to `0x0` and flash `cult_full_v3.bin` (v1 firmware) or `cult_full_v2.bin` (v2 firmware). Once that completes, you can flash app files over the top of it at `0x10000` as above.
 
 ---
 
